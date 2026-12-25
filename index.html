@@ -2,31 +2,477 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="휴캉스는 정한 시각까지 마음 편히 쉬고, 돌아와 놓친 연락 개수를 한 번에 확인하는 Android 앱입니다. 지금은 Google Play 비공개 테스트 중입니다.">
-  <meta name="theme-color" content="#ffffff">
-  <title>휴캉스 · 쉬는 동안, 연락 걱정은 덜어 드릴게요</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="휴캉스는 끝낼 시각을 골라 쉬는 Android 앱이에요. 알림 접근을 허용하면 쉬는 동안 온 카카오톡 알림을 세어 둬요. 메시지는 읽지 않아요.">
+  <meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241B15" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://simgilhu.github.io/hucance-info/">
+  <meta property="og:title" content="휴캉스: 끝낼 시각을 골라 쉬는 Android 앱">
+  <meta property="og:description" content="휴캉스는 끝낼 시각을 골라 쉬는 Android 앱이에요. 알림 접근을 허용하면 쉬는 동안 온 카카오톡 알림을 세어 둬요. 메시지는 읽지 않아요.">
+  <meta property="og:image" content="https://simgilhu.github.io/hucance-info/assets/og-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="휴캉스 앱의 ‘몇 시까지 쉴까요?’ 화면과 ‘오후 3:00까지 쉬기로 했으면 오후 3:00에 끝나요.’라는 글">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>휴캉스: 끝낼 시각을 골라 쉬는 Android 앱</title>
   <link rel="canonical" href="https://simgilhu.github.io/hucance-info/">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/geujeo-sans-home.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root{color-scheme:light;--ink:#20242c;--muted:#596270;--sand:#f5f0e7;--line:#e8e5df}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid #245fc5;outline-offset:5px;border-radius:3px}.skip{position:absolute;left:20px;top:-80px;background:#fff;padding:10px;z-index:10}.skip:focus{top:10px}.wrap{max-width:960px;margin:auto;padding:0 28px}header{border-bottom:1px solid var(--line)}.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:21px;text-decoration:none;white-space:nowrap}.mark{display:block;flex:none;width:38px;height:38px}.navlinks{display:flex;gap:24px;font-size:14px}.navlinks a{padding:8px 0;text-decoration:none}.navlinks a:hover{text-decoration:underline}.hero{padding:80px 0 56px}.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.25;letter-spacing:-.05em;margin:0 0 20px}.lead{max-width:36em;font-size:18px;color:var(--muted);margin:0}.badge{display:inline-block;margin-bottom:18px;padding:4px 12px;border-radius:99px;background:var(--sand);font-size:13px;font-weight:700}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:0 0 64px}.feature{border-top:2px solid var(--ink);padding-top:18px}.feature h2{font-size:19px;letter-spacing:-.03em;margin:0 0 8px}.feature p{font-size:15px;color:var(--muted);margin:0}.box{background:var(--sand);padding:32px 36px;border-radius:16px;margin-bottom:56px}.box h2{font-size:24px;letter-spacing:-.04em;margin:0 0 12px}.box ol{margin:12px 0;padding-left:22px}.box li+li{margin-top:8px}.box p{margin:8px 0;color:#514e47}.support{padding-bottom:64px}.support h2{font-size:22px;margin:0 0 10px}.support p{color:var(--muted);margin:6px 0}footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.foot{padding-top:24px;padding-bottom:30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}@media(max-width:720px){.wrap{padding:0 22px}.nav{min-height:74px;gap:14px}.navlinks{gap:16px;font-size:13px}.brand{font-size:19px;gap:8px}.mark{width:32px;height:32px}.hero{padding:48px 0 40px}.lead{font-size:16px}.features{grid-template-columns:1fr;gap:24px;padding-bottom:40px}.box{padding:24px 22px;margin-bottom:40px}}
+    /* 색: 종이·먹·흐린 먹·동굴·시계·세이지. 앱 화면 그림(--as-*)과 공원 그림(--park-*)은 앱의 값 그대로고 페이지 색으로 칠하지 않는다.
+       크기는 rem(16px = 1rem). 가장 작은 글은 0.875rem. */
+    @font-face { font-family: "Geujeo Sans"; src: url(fonts/geujeo-sans-home.woff2) format("woff2"); font-weight: 300 800; font-style: normal; font-display: swap; }
+    /* 글꼴이 오기 전 Windows 의 맑은 고딕을 우리 글꼴 폭에 맞춘다(줄바꿈이 바뀌며 화면이 밀리지 않게. 다른 기기에는 듣지 않는다) */
+    @font-face { font-family: "Geujeo Fallback"; src: local("Malgun Gothic"); font-weight: 300 599; size-adjust: 86.5%; }
+    @font-face { font-family: "Geujeo Fallback"; src: local("Malgun Gothic Bold"); font-weight: 600 800; size-adjust: 86.5%; }
+    :root {
+      --paper: #FAF6EE; --ink: #423127; --ink-soft: #706052;
+      --cave: #3A2A1F; --cave-ink: #FAF6EE; --cave-soft: #CBC3B6; --clock: #D9B892;
+      --sage: #47674D; --on-sage: #FBF8F1; --edge: #DED2C3;
+      --as-surface: #FFFFFF; --as-card: #F8F7F5; --as-card-strong: #F1F0ED; --as-line: #DCD9D4;
+      --as-ink: #191919; --as-body: #3A3A3A; --as-note: #6E6E6E;
+      --as-primary: #191919; --as-on-primary: #FFFFFF;
+      --as-accent: #7D6140; --as-accent-soft: #F7F3EF; --as-accent-line: #D9C7AF;
+      --park-land: #DCE5CF;
+      --near: 2rem; --turn: 6rem; /* 같은 이야기 안 2, 이야기가 바뀔 때 6 */
+      --screen: 25.6875rem; /* 앱 화면 폭 411dp. 이 폭이라야 줄바꿈이 앱과 같다 */
+      --ease-out: cubic-bezier(.23, 1, .32, 1);
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --paper: #241B15; --ink: #FAF6EE; --ink-soft: #CBC3B6;
+        --cave: #160F0A; --cave-ink: #FAF6EE; --cave-soft: #CBC3B6; --clock: #D9B892;
+        --sage: #CCDEC8; --on-sage: #263223; --edge: #4F4136;
+        --as-surface: #161615; --as-card: #222120; --as-card-strong: #2C2B29; --as-line: #4A4844;
+        --as-ink: #F2F0EC; --as-body: #DAD7D2; --as-note: #A8A49E;
+        --as-primary: #F2F0EC; --as-on-primary: #191919;
+        --as-accent: #D9B98F; --as-accent-soft: #2E2822; --as-accent-line: #6B5842;
+        --park-land: #3A4634;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --paper: #241B15; --ink: #FAF6EE; --ink-soft: #CBC3B6;
+      --cave: #160F0A; --cave-ink: #FAF6EE; --cave-soft: #CBC3B6; --clock: #D9B892;
+      --sage: #CCDEC8; --on-sage: #263223; --edge: #4F4136;
+      --as-surface: #161615; --as-card: #222120; --as-card-strong: #2C2B29; --as-line: #4A4844;
+      --as-ink: #F2F0EC; --as-body: #DAD7D2; --as-note: #A8A49E;
+      --as-primary: #F2F0EC; --as-on-primary: #191919;
+      --as-accent: #D9B98F; --as-accent-soft: #2E2822; --as-accent-line: #6B5842;
+      --park-land: #3A4634;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.7 "Geujeo Sans", "Geujeo Fallback", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0; word-break: keep-all; overflow-wrap: break-word; }
+    h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+    h1, h2 { text-wrap: balance; }
+    p, li, dd, figcaption { text-wrap: pretty; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-underline-offset: .2em; }
+    a, button { touch-action: manipulation; }
+    a:not(.btn):active { opacity: .6; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .nb { white-space: nowrap; } /* 닫는 따옴표와 조사가 두 줄로 갈라지지 않게 */
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 1rem; top: .75rem; background: var(--ink); color: var(--paper); padding: .5rem .75rem; border-radius: .25rem; z-index: 10; }
+
+    /* 판짜기. 넓은 화면은 두 칸 하나로 끝까지 간다: 왼쪽 칸과 34rem 글 칸. 오른쪽 것은 모두 글 칸의 왼쪽 선에서 시작한다.
+       왼쪽 칸은 앱 화면 폭보다 좁아지지 않는다(그 폭이라야 줄바꿈이 앱과 같다). */
+    .wrap { box-sizing: content-box; max-width: 68rem; margin-inline: auto; padding-left: max(min(1.25rem, 6.25vw), env(safe-area-inset-left)); padding-right: max(min(1.25rem, 6.25vw), env(safe-area-inset-right)); }
+    .near { margin-top: var(--near); }
+    .turn { margin-top: var(--turn); }
+    .text, .copy, .pick, .ways, .setup, .wont, .steps { max-width: 34rem; }
+    .text > p + p, .pick > h2 + p { margin-top: 1rem; }
+    .soft { color: var(--ink-soft); }
+    .small, figcaption { font-size: .875rem; line-height: 1.6; color: var(--ink-soft); }
+    figcaption { margin-top: .75rem; }
+    @media (min-width: 56rem) {
+      .split { display: grid; grid-template-columns: minmax(var(--screen), 1fr) minmax(0, 34rem); column-gap: 1.75rem; align-items: start; }
+      .pick { padding-right: 1.5rem; }
+      /* 그림이 있는 구간: 그림은 왼쪽 두 줄에 걸치고 제목과 글은 오른쪽. 제목과 그림은 위를 맞춘다 */
+      .pic { grid-template-rows: auto 1fr; }
+      .pic > figure { grid-area: 1 / 1 / 3 / 2; }
+      .pic > h2 { grid-column: 2; }
+      .pic > .text { grid-column: 2; margin-top: 1rem; }
+    }
+    @media (max-width: 55.99rem) { .pic > figure, .pic > .text { margin-top: var(--near); } }
+
+    h1 { font-size: clamp(1.75rem, 9.2vw, 2.25rem); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
+    h1 .line { display: block; }
+    h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; }
+    @media (min-width: 56rem) { h2 { font-size: 2rem; line-height: 1.3; margin-top: -.3rem; } } /* 글자 윗선을 옆 칸과 맞춘다 */
+    h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.5; }
+    section[id], h2[id] { scroll-margin-top: 2rem; }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+    .brand { display: inline-flex; align-items: center; gap: .625rem; min-height: 2.75rem; font-weight: 700; text-decoration: none; }
+    /* 머리 표식: 앱 아이콘 전경 경로 그대로, 런처 바탕 타일(#F7F3EF)은 그리지 않는다 */
+    .brand .mark { height: 1.75rem; flex: none; }
+    .navlinks { display: flex; gap: .25rem; margin-inline: -.75rem; }
+    .navlinks a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .75rem; text-decoration: none; }
+    @media (max-width: 39.99rem) { .navlinks { display: none; } }
+
+    /* 첫 화면. 390 에서는 h1, 설명, 단추, 상태 줄, 앱 그림 차례로 쌓는다 */
+    .what { margin-top: 1.25rem; font-size: 1.25rem; font-weight: 600; line-height: 1.5; letter-spacing: -.01em; }
+    .lede { margin-top: .75rem; }
+    .act { margin-top: 1.5rem; }
+    .state { margin-top: 1rem; color: var(--ink-soft); }
+    .hero .app-screen { margin-top: var(--near); }
+    @media (min-width: 56rem) {
+      h1 { font-size: clamp(2.5rem, 3.9vw, 3.5rem); }
+      .what { margin-top: 1.5rem; font-size: 1.375rem; }
+      .hero .copy { padding: 2rem 1.5rem 0 0; } /* 그림이 글보다 2rem 위에서 시작한다 */
+      .hero .app-screen { margin-top: 0; }
+    }
+    /* 넓은 화면에서는 앱 화면을 키운다: 첫 화면은 오른쪽 칸을 채우고, 돌아온 화면은 아래 공원 그림과 같은 30rem. 안쪽 폭은 그대로 411dp 라 줄바꿈이 바뀌지 않는다 */
+    @media (min-width: 72.5rem) { .hero .app-screen { width: 34rem; } .hero .screen { zoom: 1.3242; } .pic > .app-screen { width: 30rem; } .pic > .app-screen .screen { zoom: 1.1679; } }
+
+    /* 단추: 세이지는 앱 쪽 행동에만. 누르면 0.97, 그림자 없음 */
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.5rem; border: 0; text-align: center; border-radius: .25rem; background: var(--sage); color: var(--on-sage); font: inherit; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; user-select: none; -webkit-user-select: none; transition: transform 160ms var(--ease-out); }
+    .btn:active { transform: scale(.97); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { background: color-mix(in srgb, var(--sage) 88%, var(--ink)); }
+      .navlinks a:hover { text-decoration: underline; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: opacity 160ms ease; }
+      .btn:active { transform: none; opacity: .85; }
+    }
+    @media (forced-colors: active) {
+      .btn { border: 1px solid; }
+      .as-btn1, .as-btn2, .as-tile, .as-card { outline: 1px solid; outline-offset: -1px; }
+    }
+
+    /* 쉬는 동안: 페이지에서 한 번뿐인 어두운 띠. 앱의 쉬는 화면처럼 세 줄만 가운데 둔다 */
+    .cave { background: var(--cave); color: var(--cave-ink); padding-block: 7rem 3.5rem; text-align: center; }
+    .clock { font-size: min(26vw, 11rem); white-space: nowrap; font-weight: 300; line-height: 1; letter-spacing: -.03em; color: var(--clock); }
+    .ends { margin-top: 1.5rem; font-size: 1.25rem; font-weight: 700; line-height: 1.5; }
+    .guide { margin-top: .5rem; font-size: 1.125rem; color: var(--cave-soft); }
+    .cave figcaption { margin-top: 4rem; color: var(--cave-soft); text-wrap: balance; }
+    @media print { .cave { --cave: transparent; --cave-ink: #000; --cave-soft: #444; --clock: #000; } .btn, .screen .as-btn1 { color: #000; outline: 1px solid; outline-offset: -1px; } figure { break-inside: avoid; } }
+
+    /* 고르는 것: 화면은 왼쪽, 나머지 셋은 옆 칸에 차례로. 미리 허용해 둘 설정은 왼쪽 칸 아래에 한 묶음 */
+    .pick > .soft { margin-top: 1rem; }
+    .ways { margin-top: var(--near); }
+    .ways h3:not(:first-child) { margin-top: 1.75rem; }
+    .ways h3 + p { margin-top: .25rem; }
+    .ways .soft { margin-top: .5rem; }
+    .setup { margin-top: 2.5rem; }
+    /* 이름과 설명 한 줄. 글자를 크게 했거나 좁으면 설명이 아랫줄로 내려간다 */
+    .rows { margin-top: .5rem; }
+    .rows > div { display: flex; flex-wrap: wrap; column-gap: 1rem; padding-block: .3125rem; }
+    .rows dt { flex: 0 0 6.25rem; font-weight: 600; }
+    .rows dd { flex: 1 1 12rem; }
+    .rows + p { margin-top: .75rem; }
+    @media (min-width: 56rem) {
+      .rest { grid-template-rows: auto 1fr; }
+      .ways { grid-area: 1 / 2 / 3 / 3; margin-top: 0; }
+      .setup { grid-area: 2 / 1; padding-right: 1.5rem; }
+    }
+
+    /* 앱 화면 그림. 안쪽은 앱 값 그대로(1dp = 1px, sp ÷ 16 = rem).
+       앱 줄 간격 1.4× 는 CSS 1.67 이라 글 위아래에 반행간(--hl-*)이 더 생긴다. 위 간격 = 앱 dp − 위아래 반행간.
+       반행간 = 글자 크기 × (줄 높이 − 1.235) ÷ 2. 1.235em 은 앱 캡처(API 35, 420dpi)에 맞춘 한 줄 글 상자 높이다.
+       좌우 안쪽 여백의 min(…, %·cqi)는 글자를 크게 했거나 그림이 280px 보다 좁을 때만 듣는다. */
+    .app-screen { width: min(100%, var(--screen)); }
+    .screen { --hl-title: calc(1.625rem * .0975); --hl-num: calc(1.5rem * .0675); --hl-section: calc(1.125rem * .2175);
+      --hl-body: calc(1rem * .2175); --hl-line: calc(.9375rem * .2175); --hl-note: calc(.875rem * .2175);
+      container-type: inline-size;
+      padding: 0 calc(min(1.25rem, 7.2%) - 1px) 1.75rem; border: 1px solid var(--edge); border-radius: 1.75rem; background: var(--as-surface); color: var(--as-body);
+      font-variant-numeric: normal; line-height: 1.67; cursor: default; }
+    .screen p { text-wrap: wrap; } /* 앱처럼 앞줄부터 채운다 */
+    /* 상태 줄: 시각과 와이파이·배터리만 */
+    .as-bar { display: flex; align-items: center; justify-content: space-between; height: 2.75rem; padding-inline: .25rem; font-size: .875rem; color: var(--as-note); }
+    .as-bar svg { width: 2.5rem; height: 1rem; fill: currentColor; }
+    .as-title { margin-top: calc(1rem - var(--hl-title)); font-size: 1.625rem; font-weight: 700; line-height: 1.43; letter-spacing: -.01em; color: var(--as-ink); }
+    .as-section { margin-top: calc(1.75rem - var(--hl-note) - var(--hl-section)); padding-bottom: .125rem; font-size: 1.125rem; font-weight: 700; letter-spacing: -.01em; color: var(--as-ink); }
+    .as-body { font-size: 1rem; }
+    .as-strong { margin-top: calc(1rem - 2 * var(--hl-body)); font-weight: 700; color: var(--as-ink); }
+    .as-sum { margin-top: calc(1rem - var(--hl-body)); }
+    .as-mode { margin-top: calc(.75rem - var(--hl-body)); }
+    .as-note, .as-tile { font-size: .875rem; letter-spacing: -.0165em; color: var(--as-note); } /* 14sp 글만 캡처가 2.4% 좁다 */
+    .as-now { margin-top: calc(.375rem - var(--hl-title) - var(--hl-note)); }
+    .as-cause { margin-top: calc(.25rem - var(--hl-note)); }
+    .as-memo { margin-top: calc(.375rem - var(--hl-section) - var(--hl-note)); }
+    .as-n1 { margin-top: calc(.375rem - var(--hl-note)); }
+    .as-n2 { margin-top: calc(.375rem - 2 * var(--hl-note)); }
+    .as-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: calc(.75rem - var(--hl-note)); }
+    .as-chip { display: inline-flex; align-items: center; max-width: 100%; min-height: 3rem; padding: .5rem calc(1.125rem - 1px) .375rem; border: 1px solid var(--as-line); border-radius: 1.5rem; background: var(--as-surface); color: var(--as-body); font-size: .9375rem; line-height: 1.193; overflow-wrap: anywhere; }
+    .as-chip.on { gap: .375rem; padding-inline: calc(.875rem - 1.5px) calc(1.125rem - 1.5px); border: 1.5px solid var(--as-accent-line); background: var(--as-accent-soft); color: var(--as-accent); font-weight: 600; }
+    .as-chip svg { width: 1rem; height: 1rem; margin-top: -.125rem; flex: none; }
+    .as-btn2, .as-btn1 { display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.193; font-weight: 600; }
+    .as-btn2 { min-height: 3.25rem; margin-top: calc(.5rem - var(--hl-body)); padding: .75rem 1.25rem; border-radius: .875rem; background: var(--as-card-strong); color: var(--as-ink); font-size: 1rem; }
+    .as-btn1 { min-height: 3.5rem; margin-top: calc(1.25rem - var(--hl-body)); padding: .8125rem 1.5rem .6875rem; border-radius: 1.75rem; background: var(--as-primary); color: var(--as-on-primary); font-size: 1.0625rem; }
+    /* 통계 타일: 앱 규칙대로 안쪽 폭 300dp 이상이면 나란히, 아니면 위아래 */
+    .as-tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: .625rem; margin-top: calc(.75rem - var(--hl-title)); }
+    @container (min-width: 18.75rem) { .as-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .as-tile { padding: calc(.875rem - var(--hl-note)) 1rem calc(1rem - var(--hl-note)); padding-inline: min(1rem, 6.7cqi); border-radius: 1rem; background: var(--as-card); }
+    .as-tile > span { display: block; }
+    .as-tile-num { margin-top: calc(.125rem - var(--hl-note) - var(--hl-num)); font-size: 1.5rem; font-weight: 700; line-height: 1.37; font-variant-numeric: tabular-nums; letter-spacing: 0; color: var(--as-ink); }
+    .as-tile-sub { margin: calc(.125rem - var(--hl-num) - var(--hl-note)) -.5rem 0 0; } /* 앱에서 0.1dp 차이로 한 줄에 드는 글 */
+    .as-card { margin-top: calc(.625rem - var(--hl-section)); padding: calc(1rem - var(--hl-body)) 1.125rem calc(1rem - var(--hl-line)); padding-inline: min(1.125rem, 7.5cqi); border-radius: 1rem; background: var(--as-card); }
+    .as-head { font-size: 1rem; font-weight: 600; color: var(--as-ink); }
+    .as-line { margin-top: calc(.375rem - 2 * var(--hl-line)); font-size: .9375rem; }
+    .as-head + .as-line { margin-top: calc(.375rem - var(--hl-body) - var(--hl-line)); }
+
+    /* 공원 그림. 도형은 앱이 그리는 식을 칸 = 124 로 풀어 옮겼다. 물건 색은 밝은·어두운 화면에서 같다(앱 규칙) */
+    .park { max-width: 34rem; }
+    @media (min-width: 56rem) { .park { max-width: 30rem; } }
+    .park svg { display: block; width: 100%; height: auto; }
+    .park-land { fill: var(--park-land); }
+
+    .wont { padding: 0; margin-top: 1.5rem; list-style: none; }
+    .wont li + li { margin-top: .75rem; }
+    @media (min-width: 56rem) { .wont { margin-top: 0; } }
+
+    /* 테스트 참여: 정말 차례대로 해야 하는 일이라 번호를 붙인다 */
+    .steps { margin: var(--near) 0 0; padding-left: 1.5rem; }
+    .steps > li { padding-left: .25rem; }
+    .steps > li::marker { font-weight: 700; }
+    .steps > li + li { margin-top: 1.5rem; }
+    .steps .btn { margin-top: 1rem; }
+    .steps .small { margin-top: .75rem; }
+    @media (min-width: 56rem) { .steps { margin-top: 0; } }
+
+    /* 그저,쉼: 매장 실제 사진 두 장. 사진은 자르기만 하고 손대지 않는다. 글을 먼저 읽고 사진은 뒤에 나란히 */
+    .shop-text { margin-top: 1rem; }
+    @media (min-width: 56rem) { .shop-text { margin-top: 0; } }
+    .photos { display: grid; gap: .75rem; margin-top: var(--near); }
+    .photos img { width: 100%; object-fit: cover; }
+    .photos .hall { aspect-ratio: 4 / 3; object-position: 50% 45%; }
+    .photos .seat { aspect-ratio: 4 / 5; object-position: 50% 30%; }
+    .photos figcaption { margin-top: 0; }
+    @media (min-width: 40rem) {
+      .photos { grid-template-columns: 3fr 2fr; }
+      .photos .hall, .photos .seat { aspect-ratio: auto; height: clamp(18rem, 44vw, 32rem); }
+      .photos .seat { object-position: 50% 40%; }
+      .photos figcaption { grid-column: 1 / -1; }
+    }
+    @media (min-width: 56rem) { .photos { margin-top: 3rem; } }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .photos img { filter: brightness(.85); } }
+    :root[data-theme="dark"] .photos img { filter: brightness(.85); }
+
+    .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1.5rem; padding-block: 0 2rem; }
+    .foot nav { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+    .foot a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .375rem; margin-inline: -.375rem; }
+    .foot a:focus-visible { outline-offset: -3px; }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
-  <header><div class="wrap nav"><a class="brand" href="./"><img class="mark" src="assets/logo-mark-38.png" srcset="assets/logo-mark-76.png 2x, assets/logo-mark-114.png 3x" width="38" height="38" alt="">휴캉스</a><nav class="navlinks" aria-label="주 메뉴"><a href="privacy.html">개인정보 처리 안내</a><a href="mailto:simh2nc2@gmail.com">문의</a></nav></div></header>
-  <main id="main" class="wrap">
-    <div class="hero"><span class="badge">Google Play 비공개 테스트 중</span><h1>쉬는 동안,<br>연락 걱정은 덜어 드릴게요</h1><p class="lead">휴캉스는 정한 시각까지 마음 편히 쉬고, 돌아와서 쉬는 동안 온 카카오톡 알림이 몇 건이었는지 한 번에 확인하는 Android 앱입니다. 모든 기록은 휴대폰 안에만 남습니다.</p></div>
-    <div class="features">
-      <div class="feature"><h2>몇 시까지 쉴까요?</h2><p>끝낼 시각을 고르면 그 시각에 쉼이 끝나고 소리가 멈춥니다. 정한 요일·시간에 5분 쉼을 알려 주는 정기 쉼도 있습니다.</p></div>
-      <div class="feature"><h2>돌아오면 한눈에</h2><p>알림 접근을 허용하면 쉬는 동안 온 카카오톡 알림의 개수만 셉니다. 메시지 내용은 읽지 않습니다.</p></div>
-      <div class="feature"><h2>생각 맡기기와 공원</h2><p>쉬다 떠오른 생각은 한 줄 메모나 15초 음성으로 맡겨 두세요. 쉰 시간만큼 작은 공원이 자랍니다.</p></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./" translate="no"><svg class="mark" viewBox="28 29 52 55" aria-hidden="true" focusable="false"><path fill="#C9A45C" d="M29,57 C29,73 40,83 54,83 C68,83 79,73 79,57 C73,67 64,72 54,72 C44,72 35,67 29,57 Z"/><path fill="#6F8262" d="M52.6,72 C52.6,63 52.8,56 53.1,50 C53.2,48.4 54.8,48.4 54.9,50 C55.2,56 55.4,63 55.4,72 Z"/><path fill="#8A9A7B" d="M54,51 C45,51.5 36.5,46 34.5,35.5 C44.5,33.5 53,39.5 54,51 Z"/><path fill="#9DAE8C" d="M54,47.5 C55.5,37 63.5,29.5 76,30 C75.5,42.5 65.5,48.5 54,47.5 Z"/></svg>휴캉스</a>
+      <nav class="navlinks" aria-label="페이지 차례">
+        <a href="#rest">쉬는 법</a>
+        <a href="#return">쉬고 난 뒤</a>
+        <a href="#wont">개인정보</a>
+        <a href="#join">테스트 참여</a>
+      </nav>
     </div>
-    <div class="box"><h2>테스트에 참여하는 방법</h2><ol><li>운영자에게 Google Play에서 쓰는 Gmail 주소를 알려 주세요. 테스터 목록에 넣어 드립니다.</li><li>목록에 들어간 뒤 휴대폰에서 <a href="https://play.google.com/apps/testing/kr.geujeoswim.hucance">테스트 참여 링크</a>를 열고 ‘테스터 되기’를 누릅니다. 목록에 없는 계정으로는 열리지 않습니다.</li><li>같은 화면의 Google Play 링크에서 휴캉스를 설치합니다. 설치 뒤 14일 이상 테스터로 남아 주시면 정식 출시에 큰 도움이 됩니다.</li></ol><p>휴캉스는 카카오와 관련 없는 독립 앱입니다. 이 테스트판에는 자동 답장, 친구, 매장 예약처럼 인터넷이 필요한 기능이 없습니다.</p></div>
-    <div class="support"><h2>문의</h2><p>운영 및 지원: 심길후 · <a href="mailto:simh2nc2@gmail.com">simh2nc2@gmail.com</a></p><p>앱이 정보를 어떻게 다루는지는 <a href="privacy.html">개인정보 처리 안내</a>에서 확인할 수 있습니다.</p></div>
+  </header>
+
+  <main id="main">
+    <div class="wrap split hero near">
+      <div class="copy">
+        <h1><span class="line">오후 3:00까지 쉬기로 했으면</span> <span class="line">오후 3:00에 끝나요.</span></h1>
+        <p class="what">휴캉스는 끝낼 시각을 골라 쉬는 <span class="nb">Android 앱이에요.</span></p>
+        <p class="lede">휴대폰 설정에서 ‘알림 <span class="nb">접근’을</span> 허용하면 쉬는 동안 온 카카오톡 알림을 세어 둬요. <span class="nb">메시지는 읽지 않아요.</span></p>
+        <div class="act"><a class="btn" href="#join">테스트 참여 방법 보기</a></div>
+        <p class="state">아직 정식 출시 전이라 등록된 테스터만 내려받을 수 있어요.</p>
+      </div>
+      <figure class="app-screen">
+        <div class="screen">
+          <p class="as-bar" aria-hidden="true"><span>2:55</span><svg viewBox="0 0 40 16" focusable="false"><path d="M9,13.5L1,5.2C5.6,1.3 12.4,1.3 17,5.2z"/><rect x="31" y="2" width="8" height="12" rx="1.5"/><rect x="33.4" y=".6" width="3.2" height="2"/></svg></p>
+          <p class="as-title">몇 시까지 쉴까요?</p>
+          <p class="as-note as-now">지금 오후 2:55</p>
+          <div class="as-chips">
+            <span class="as-chip">기본 5분</span>
+            <span class="as-chip on"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5,12.5L10,17.5L19,7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>오후 3:00까지<span class="sr-only">, 선택됨</span></span>
+            <span class="as-chip">오후 3:15까지</span>
+            <span class="as-chip">오후 3:30까지</span>
+            <span class="as-chip">직접 고르기</span>
+          </div>
+          <p class="as-body as-sum">이번 쉼: 편안한 휴식 · 어두운 화면(무음)</p>
+          <span class="as-btn2">방식·화면·소리 바꾸기</span>
+          <p class="as-body as-mode">지금 방식: 편안한 휴식 · 알림은 평소처럼 와요</p>
+          <p class="as-body as-strong">오후 3:00에 끝나요 · 지금 시작하면 5분 쉬어요</p>
+          <span class="as-btn1">쉬기 시작</span>
+        </div>
+        <figcaption>앱 화면의 윗부분을 옮겨 그렸어요.</figcaption>
+      </figure>
+    </div>
+
+    <figure class="cave turn">
+      <div class="wrap">
+        <p class="clock"><span class="sr-only">남은 시간 4분 38초</span><span aria-hidden="true">04:38</span></p>
+        <p class="ends">오후 3:00에 끝나요</p>
+        <p class="guide">먼 곳을 바라보며 눈을 쉬어요</p>
+      </div>
+      <figcaption class="wrap">‘어두운 <span class="nb">화면(무음)’으로</span> 쉴 때 나오는 <span class="nb">남은 시간과 안내 글이에요.</span></figcaption>
+    </figure>
+
+    <section class="wrap split rest turn" id="rest" aria-labelledby="rest-title">
+      <div class="pick">
+        <h2 id="rest-title">쉬는 화면과 알림 방식은 직접 골라요</h2>
+        <p>‘몇 시까지 <span class="nb">쉴까요?’에서</span> 끝낼 시각을 오늘 안에서 골라요. 쉬는 동안 볼 화면은 풍경 영상과 어두운 화면 중에서 정해요. 영상은 소리 없이 나오는 것이 기본이고 잔잔한 소리나 맑은 울림을 더해도 돼요.</p>
+        <p class="soft">지금 앱에 든 영상과 소리는 시연용으로 만들었어요. 실제 장소에서 찍거나 녹음하지 않았어요.</p>
+      </div>
+      <div class="ways">
+        <h3>쉬는 동안의 알림</h3>
+        <dl class="rows">
+          <div><dt>편안한 휴식</dt><dd>알림이 평소처럼 와요.</dd></div>
+          <div><dt>집중 휴식</dt><dd>소리와 진동을 줄여요.</dd></div>
+          <div><dt>예약 휴식</dt><dd>시작 시각을 정해 두고, 쉬는 동안 소리와 진동을 줄여요.</dd></div>
+        </dl>
+        <p>소리와 진동은 휴캉스 전용 방해금지로 줄여요. 원래 쓰던 방해금지 설정은 바뀌지 않아요.</p>
+        <h3>떠오른 생각</h3>
+        <p>쉬는 화면에서 한 줄 메모로 80자까지 적거나 말로 남겨요. 녹음은 <span class="nb">‘말로 맡기기’를</span> 눌렀을 때만 해요. 최대 15초이고 말을 멈추면 약 2초 뒤에 저절로 끝나요. 음성은 글로 바꾸지 않고 휴대폰 안에만 저장해요.</p>
+        <p class="soft">‘예약하거나 길게 <span class="nb">쉬기’로</span> 시작한 쉼에는 풍경 영상과 어두운 화면, 메모와 ‘말로 <span class="nb">맡기기’가</span> 없어요.</p>
+        <h3>정기 쉼</h3>
+        <p>정한 요일과 시간에 쉬어 가라고 알려 주는 기능이에요. 알림이 오면 몇 시까지 쉴지 고르거나 10분 미루거나 이번만 건너뛰면 돼요. 쉬는 길이는 기본 5분이고, 설치 직후에는 꺼져 있어요.</p>
+      </div>
+      <div class="setup">
+        <h3>휴대폰에서 미리 허용할 것</h3>
+        <dl class="rows">
+          <div><dt>알림 접근</dt><dd>카카오톡 알림을 세는 데 필요해요.</dd></div>
+          <div><dt>방해금지 접근</dt><dd>소리와 진동을 줄이는 데 필요해요. Android 10 이상에서 돼요.</dd></div>
+          <div><dt>앱 알림</dt><dd>정기 쉼 알림을 받는 데 필요해요.</dd></div>
+          <div><dt>정확한 알람</dt><dd>꺼져 있으면 방해금지가 늦게 풀리거나 정기 쉼 알림이 늦거나 안 오기도 해요.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap split pic turn" aria-labelledby="return">
+      <h2 id="return">돌아오면 알림 수부터 보여 줘요</h2>
+      <figure class="app-screen">
+        <div class="screen">
+          <p class="as-bar" aria-hidden="true"><span>3:00</span><svg viewBox="0 0 40 16" focusable="false"><path d="M9,13.5L1,5.2C5.6,1.3 12.4,1.3 17,5.2z"/><rect x="31" y="2" width="8" height="12" rx="1.5"/><rect x="33.4" y=".6" width="3.2" height="2"/></svg></p>
+          <p class="as-title">다시 오셨어요</p>
+          <div class="as-tiles">
+            <p class="as-tile"><span class="as-tile-name">쉬는 동안 연락<span class="sr-only">, </span></span><span class="as-tile-num">12건<span class="sr-only">, </span></span><span class="as-tile-sub">카톡 알림을 쉬는 내내 셌어요</span></p>
+            <p class="as-tile"><span class="as-tile-name">먼저 볼 연락<span class="sr-only">, </span></span><span class="as-tile-num">6곳<span class="sr-only">, </span></span><span class="as-tile-sub">아래 '먼저 볼 연락'에 있어요</span></p>
+          </div>
+          <p class="as-note as-cause">끝난 이유: 정한 시간이 됨</p>
+          <p class="as-note as-n2">14:55 ~ 15:00 · 5분 쉬었어요</p>
+          <p class="as-section">맡겨 둔 생각</p>
+          <p class="as-note as-memo">이번 쉼에 맡긴 생각은 없어요</p>
+          <p class="as-section">한눈에</p>
+          <div class="as-card">
+            <p class="as-head">쉬는 동안 휴캉스가 센 카톡 알림: 12건</p>
+            <p class="as-line">대화 10곳 · 먼저 볼 연락 6곳 · 참고 4곳 · <span class="nb">할 일 0개</span></p>
+            <p class="as-line">휴캉스는 메시지 내용을 읽지 않아 요청·기한을 정리하지 않아요.</p>
+          </div>
+          <p class="as-note as-n1">기기 안 규칙으로 만든 요약이에요(AI 아님).</p>
+        </div>
+        <figcaption>앱 화면의 윗부분을 옮겨 그렸어요. <span class="nb">알림 12건은 시험용이에요.</span></figcaption>
+      </figure>
+      <div class="text">
+        <p>화면 맨 위의 ‘쉬는 동안 <span class="nb">연락’은</span> 카카오톡 알림 개수예요. 다른 앱 알림은 어느 앱인지만 확인하고 건너뛰어요. 알림 접근을 허용하지 않으면 0건 대신 <span class="nb">‘셀 수 없음’이라고</span> 나와요.</p>
+        <p>‘먼저 볼 <span class="nb">연락’에는</span> 알림에 1:1이라고 표시된 대화, 세 번 이상 온 대화, 어느 대화인지 알 수 없는 알림이 들어가요.</p>
+        <p>쉬면서 남긴 메모와 음성도 이 화면에 나와요. 이 화면이나 앱 홈에 있는 ‘맡겨 둔 <span class="nb">생각’에서</span> 하나씩 지우면 돼요.</p>
+      </div>
+    </section>
+
+    <section class="wrap split pic turn" aria-labelledby="park">
+      <h2 id="park">쉬면 앱 속 공원이 자라요</h2>
+      <figure class="park">
+        <svg viewBox="-6 -6 756 508" role="img" aria-label="공원 그림. 지붕 있는 쉼터에서 산책길이 내려오고 그 옆에 쉼이가 서 있어요. 왼쪽에는 큰 나무와 벤치, 새싹과 꽃이 있는 잔디가 있고 오른쪽에는 작은 나무와 연못이 있어요." focusable="false">
+          <rect class="park-land" x="-6" y="-6" width="756" height="508" rx="36.75"/>
+          <rect x="4" y="443.92" width="240" height="48.08" rx="14" fill="#A9CF8E"/>
+          <path fill="#7FB063" d="M31,427.8h3v31h-3zM71.92,427.8h3v31h-3zM112.84,427.8h3v31h-3zM153.76,427.8h3v31h-3zM194.68,427.8h3v31h-3zM235.6,427.8h3v31h-3z"/>
+          <ellipse cx="620" cy="443.3" rx="118" ry="40.3" fill="#9CC7DA"/>
+          <rect x="399.28" y="252" width="69.44" height="240" rx="18" fill="#E9D9B8"/>
+          <rect x="50.84" y="130.82" width="22.32" height="102.3" fill="#8B6B4E"/>
+          <circle cx="62" cy="99.2" r="62" fill="#7FAE6A"/>
+          <circle cx="86.8" cy="125.24" r="43.4" fill="#6C9C58"/>
+          <rect x="279" y="146.32" width="8.68" height="86.8" fill="#8B6B4E"/>
+          <rect x="456.32" y="146.32" width="8.68" height="86.8" fill="#8B6B4E"/>
+          <path fill="#B5674D" d="M260.4,146.32L372,96.72L483.6,146.32z"/>
+          <rect x="674.41" y="168.33" width="15.18" height="64.79" fill="#8B6B4E"/>
+          <circle cx="682" cy="148.3" r="42.16" fill="#7FAE6A"/>
+          <circle cx="698.86" cy="164.8" r="29.51" fill="#6C9C58"/>
+          <rect x="24.8" y="332.32" width="198.4" height="9.92" fill="#8B6B4E"/>
+          <rect x="24.8" y="307.52" width="198.4" height="7.44" fill="#8B6B4E"/>
+          <rect x="37.2" y="332.32" width="7.44" height="24.8" fill="#8B6B4E"/>
+          <rect x="203.36" y="332.32" width="7.44" height="24.8" fill="#8B6B4E"/>
+          <rect x="60" y="434" width="4" height="34.72" fill="#5E8F4C"/>
+          <ellipse cx="47.12" cy="434" rx="14.88" ry="9.92" fill="#5E8F4C"/>
+          <ellipse cx="76.88" cy="426.56" rx="14.88" ry="9.92" fill="#5E8F4C"/>
+          <rect x="184" y="431.52" width="4" height="49.6" fill="#6E9B5A"/>
+          <circle cx="186" cy="425.32" r="17.36" fill="#F2B5C4"/>
+          <circle cx="186" cy="425.32" r="6.2" fill="#F6D776"/>
+          <circle cx="310" cy="443.92" r="37.2" fill="#F7F1E6"/>
+          <circle cx="296.98" cy="440.2" r="2.98" fill="#3B3530"/>
+          <circle cx="323.02" cy="440.2" r="2.98" fill="#3B3530"/>
+          <circle cx="310" cy="408.58" r="8.18" fill="#9CC7A4"/>
+        </svg>
+        <figcaption>쉰 시간이 쌓이면 받는 것을 모두 놓아 본 공원이에요.</figcaption>
+      </figure>
+      <div class="text">
+        <p>첫 새싹은 1분만 쉬어도 돋고 캐릭터 <span class="nb">‘쉼이’도</span> 함께 나타나요. 그다음부터는 한 번에 5분 이상 쉰 시간이 쌓이면 꽃, 작은 나무, 벤치, 연못, 산책길, 쉼터, 큰 나무를 차례로 받아요. 5분 단위로 하루 60분까지 쌓여요.</p>
+        <p>받은 것은 앱의 보관함에 모여요. 가로 6칸, 세로 4칸 땅의 어느 칸에 놓을지는 직접 골라요. 쉬지 않은 날이 있어도 공원은 줄어들지 않아요.</p>
+        <p class="soft">얼마나 쉬면 무엇이 생기는지는 아직 시험 중이라 바뀔 수 있어요.</p>
+      </div>
+    </section>
+
+    <section class="wrap split turn" aria-labelledby="wont">
+      <div class="pick">
+        <h2 id="wont">앱은 휴대폰 밖으로 정보를 보내지 않아요</h2>
+        <p>지금 테스트 중인 앱에는 인터넷 권한이 없어서 운영자 서버나 다른 회사로 보낼 길이 없어요.</p>
+      </div>
+      <ul class="wont" role="list">
+        <li>다른 앱 알림의 내용을 읽지 않아요. 카카오톡 알림도 제목, 본문, 보낸 사람 이름을 읽지도 저장하지도 않아요.</li>
+        <li>메시지를 대신 보내지 않아요. 자동 답장 기능이 없어요.</li>
+        <li>광고를 띄우지 않아요. 이용 기록을 분석하는 <span class="nb">도구(SDK),</span> 광고 ID, 외부 AI도 쓰지 않아요. 쉬고 나서 보는 요약은 휴대폰 안의 정해진 규칙으로 만들어요.</li>
+        <li>위치, 연락처, 문자, 통화 기록, 사진과 파일, 캘린더를 읽는 권한은 요청하지 않아요.</li>
+        <li>기록은 휴대폰 안에만 있어요. 한꺼번에 지우려면 휴대폰 설정에서 휴캉스의 저장공간을 열어 ‘데이터 <span class="nb">삭제’를</span> 눌러요. 앱을 제거해도 모두 지워져요.</li>
+      </ul>
+    </section>
+
+    <section class="wrap split turn" id="join" aria-labelledby="join-title">
+      <div class="pick">
+        <h2 id="join-title">지금 써 보려면 테스터로 등록해요</h2>
+        <p>휴캉스는 대한민국 Google Play에서 비공개 테스트 중이에요. 테스터 목록에 있는 Google 계정으로만 설치할 수 있고 Android 8.0 이상 휴대폰이 필요해요.</p>
+        <p>실제 카카오톡 알림을 빠짐없이 세는지는 테스트하며 확인하고 있어요. 개수가 다르면 메일로 알려 주세요.</p>
+        <p class="soft">알려 주신 주소는 테스트 참여 관리에만 쓰고 테스트가 끝나면 목록에서 지워요. 보내 주신 메일은 처리가 끝나면 90일 안에 지워요. 앱이 다루는 정보는 <a class="nb" href="privacy.html">개인정보 처리 안내</a>에 있어요.</p>
+      </div>
+      <ol class="steps">
+        <li>Google Play에서 쓰는 Gmail 주소를 운영자에게 이메일로 알려 주세요. 테스터 목록에 넣을게요.<br>
+          <a class="btn" href="mailto:simh2nc2@gmail.com?subject=%ED%9C%B4%EC%BA%89%EC%8A%A4%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B0%B8%EC%97%AC&amp;body=Google%20Play%EC%97%90%EC%84%9C%20%EC%93%B0%EB%8A%94%20Gmail%20%EC%A3%BC%EC%86%8C%3A%20">이메일 쓰기</a>
+          <p class="small">메일 앱이 열리지 않으면 simh2nc2@gmail.com으로 직접 보내 주세요.</p></li>
+        <li>휴대폰에서 <a href="https://play.google.com/apps/testing/kr.geujeoswim.hucance">테스트 참여 링크</a>를 열고 ‘테스터 <span class="nb">되기’를</span> 눌러요. 이 버튼이 보이면 등록된 거예요. 목록에 넣은 뒤 Google에 반영되기까지 시간이 걸리니, 보이지 않으면 나중에 다시 열어 보세요.</li>
+        <li>같은 화면의 Google Play 링크에서 휴캉스를 설치해요. 설치한 뒤 14일 이상 테스터로 남아 주시면 정식 출시에 큰 도움이 돼요.</li>
+      </ol>
+    </section>
+
+    <section class="wrap turn" aria-labelledby="shop">
+      <div class="split">
+        <h2 id="shop">누워서 쉬는 자리는 <span class="nb">합정에 있어요</span></h2>
+        <div class="text shop-text">
+          <p><span class="nb">그저,쉼</span> 1호점은 커튼으로 나뉜 1인 자리에서 쉬는 여성 전용 매장이에요. 어린이는 <span class="nb">이용할 수 없어요.</span></p>
+          <p>휴캉스 앱이 없어도 이용할 수 있어요. 자리와 이용권, 오시는 길은 <a href="https://leeseonmi-landingpage.lovable.app/">그저,쉼 1호점 안내 페이지</a>에서 볼 수 있고 예약은 네이버에서 받아요.</p>
+        </div>
+      </div>
+      <figure class="photos">
+        <img class="hall" src="assets/hallway-1440.webp" srcset="assets/hallway-800.webp 800w, assets/hallway-1440.webp 1440w" sizes="(min-width: 70.5rem) 41rem, (min-width: 40rem) 58vw, 100vw" alt="그저,쉼 1호점 안. 베이지색 커튼으로 나뉜 1인 자리들 사이로 통로가 이어져요." width="1440" height="1920" loading="lazy" decoding="async">
+        <img class="seat" src="assets/place_seat.webp" alt="커튼으로 둘러싸인 1인 자리. 거즈 담요를 덮은 누울 자리와 작은 베개, 협탁 위 스탠드와 탁상시계, 바닥의 짐 보관 바구니가 있어요." width="768" height="1024" loading="lazy" decoding="async">
+        <figcaption>두 사진 모두 2026년 7월에 매장이 올렸어요. 지금 모습과 조금 <span class="nb">다를 수 있어요.</span></figcaption>
+      </figure>
+    </section>
   </main>
-  <footer><div class="wrap foot"><span>휴캉스 · 심길후</span><a href="privacy.html">개인정보 처리 안내</a></div></footer>
+
+  <footer class="wrap foot turn small">
+    <p>휴캉스 · 운영 및 지원 심길후<br>카카오와 관련 없는 독립 앱이에요.</p>
+    <nav aria-label="문의와 안내"><a href="mailto:simh2nc2@gmail.com">simh2nc2@gmail.com</a><a href="privacy.html">개인정보 처리 안내</a></nav>
+  </footer>
 </body>
 </html>

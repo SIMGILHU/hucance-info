@@ -2,21 +2,74 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="휴캉스 Android 앱(테스트판)이 휴대폰 안에서만 처리하는 정보, 권한을 쓰는 때, 보관과 삭제 방법을 안내합니다.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241B15" media="(prefers-color-scheme: dark)">
   <title>개인정보 처리 안내 · 휴캉스</title>
   <link rel="canonical" href="https://simgilhu.github.io/hucance-info/privacy.html">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/geujeo-sans-home.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root{color-scheme:light;--ink:#20242c;--muted:#596270;--sand:#f5f0e7;--line:#e8e5df}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid #245fc5;outline-offset:5px;border-radius:3px}.skip{position:absolute;left:20px;top:-80px;background:#fff;padding:10px;z-index:10}.skip:focus{top:10px}.wrap{max-width:860px;margin:auto;padding:0 28px}header{border-bottom:1px solid var(--line)}.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:21px;text-decoration:none;white-space:nowrap}.mark{display:block;flex:none;width:38px;height:38px}.navlinks{display:flex;gap:24px;font-size:14px}.navlinks a{padding:8px 0;text-decoration:none}.navlinks a:hover{text-decoration:underline}.title{padding:60px 0 28px}h1{font-size:38px;line-height:1.35;letter-spacing:-.05em;margin:0 0 12px}.date{font-size:14px;color:var(--muted);margin:0}.summary{background:var(--sand);border-radius:14px;padding:24px 28px;margin-bottom:38px}.summary p{margin:0}.summary p+p{margin-top:8px}section{padding:0 0 28px;margin-bottom:24px;border-bottom:1px solid var(--line)}h2{font-size:23px;letter-spacing:-.03em;line-height:1.5;margin:0 0 14px}p{margin:10px 0}ul,ol{padding-left:24px;margin:12px 0}li+li{margin-top:9px}.data-list{margin:0}.data-list dt{font-weight:700;margin-top:20px}.data-list dd{margin:6px 0 0;color:var(--muted)}footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.foot{padding-top:24px;padding-bottom:30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}@media(max-width:620px){.wrap{padding:0 22px}.nav{min-height:74px;gap:14px}.brand{font-size:19px;gap:8px}.mark{width:32px;height:32px}.navlinks{gap:16px;font-size:13px}.title{padding-top:38px}h1{font-size:31px}.summary{padding:22px}.summary p{font-size:15px}h2{font-size:21px}body{font-size:15px}.foot{padding-top:22px;padding-bottom:26px}}@media(max-width:380px){.wrap{padding:0 18px}.navlinks{gap:12px}.brand{font-size:18px}.mark{width:28px;height:28px}}
+    /* 겉모습은 첫 페이지(index.html)와 같은 색·글꼴·판짜기를 쓴다 */
+    @font-face { font-family: "Geujeo Sans"; src: url(fonts/geujeo-sans-home.woff2) format("woff2"); font-weight: 300 800; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Geujeo Fallback"; src: local("Malgun Gothic"); font-weight: 300 599; size-adjust: 86.5%; }
+    @font-face { font-family: "Geujeo Fallback"; src: local("Malgun Gothic Bold"); font-weight: 600 800; size-adjust: 86.5%; }
+    :root { --paper: #FAF6EE; --ink: #423127; --ink-soft: #706052; --edge: #DED2C3; color-scheme: light; }
+    @media (prefers-color-scheme: dark) { :root { --paper: #241B15; --ink: #FAF6EE; --ink-soft: #CBC3B6; --edge: #4F4136; color-scheme: dark; } }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.75 "Geujeo Sans", "Geujeo Fallback", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; font-variant-numeric: tabular-nums; word-break: keep-all; overflow-wrap: anywhere; }
+    h1, h2, p, ul, ol, dl, dd { margin: 0; }
+    p, li, dd { text-wrap: pretty; }
+    a { color: inherit; text-underline-offset: .2em; touch-action: manipulation; }
+    a:active { opacity: .6; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 1rem; top: .75rem; background: var(--ink); color: var(--paper); padding: .5rem .75rem; border-radius: .25rem; z-index: 10; }
+    .wrap { box-sizing: content-box; max-width: 68rem; margin-inline: auto; padding-left: max(min(1.25rem, 6.25vw), env(safe-area-inset-left)); padding-right: max(min(1.25rem, 6.25vw), env(safe-area-inset-right)); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+    .brand { display: inline-flex; align-items: center; gap: .625rem; min-height: 2.75rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .brand .mark { height: 1.75rem; flex: none; }
+    .navlinks { display: flex; gap: .25rem; margin-inline: -.75rem; }
+    .navlinks a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .75rem; text-decoration: none; }
+    @media (hover: hover) and (pointer: fine) { .navlinks a:hover { text-decoration: underline; } }
+    .title { padding: 2rem 0 1.5rem; }
+    h1 { font-size: clamp(1.75rem, 9.2vw, 2.25rem); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
+    .date { margin-top: .75rem; font-size: .875rem; color: var(--ink-soft); }
+    .summary { max-width: 46rem; padding-bottom: 3rem; }
+    .summary p:first-child { font-size: 1.125rem; }
+    .summary p + p { margin-top: .75rem; }
+    section { padding-block: 2rem; border-top: 1px solid var(--edge); }
+    h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.45; letter-spacing: -.01em; }
+    section > h2 + * { margin-top: .75rem; }
+    section > * + p { margin-top: 1rem; }
+    ul, ol { padding-left: 1.375rem; }
+    li + li { margin-top: .625rem; }
+    dt { font-weight: 700; }
+    dd { margin-top: .25rem; }
+    dd + dt { margin-top: 1.25rem; }
+    footer { border-top: 1px solid var(--edge); font-size: .875rem; color: var(--ink-soft); }
+    .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1.5rem; padding-block: 1rem 2rem; }
+    .foot a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    @media (min-width: 56rem) {
+      h1 { font-size: 2.5rem; }
+      .title { padding-top: 3rem; }
+      /* 넓은 화면: 제목은 왼쪽 칸, 글은 오른쪽 46rem 칸 */
+      section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46rem); column-gap: 1.75rem; padding-block: 2.5rem; }
+      section > h2 { grid-column: 1; grid-row: 1 / span 6; padding-right: 1rem; }
+      section > :not(h2) { grid-column: 2; }
+      section > h2 + * { margin-top: 0; }
+      .summary { margin-left: auto; width: 46rem; max-width: 100%; }
+    }
+    @media print { :root { --paper: #fff; --ink: #000; --ink-soft: #444; } .navlinks { display: none; } }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
-  <header><div class="wrap nav"><a class="brand" href="./"><img class="mark" src="assets/logo-mark-38.png" srcset="assets/logo-mark-76.png 2x, assets/logo-mark-114.png 3x" width="38" height="38" alt="">휴캉스</a><nav class="navlinks" aria-label="주 메뉴"><a href="./">앱 소개</a><a href="mailto:simh2nc2@gmail.com">문의</a></nav></div></header>
+  <header><div class="wrap nav"><a class="brand" href="./"><svg class="mark" viewBox="28 29 52 55" aria-hidden="true" focusable="false"><path fill="#C9A45C" d="M29,57 C29,73 40,83 54,83 C68,83 79,73 79,57 C73,67 64,72 54,72 C44,72 35,67 29,57 Z"/><path fill="#6F8262" d="M52.6,72 C52.6,63 52.8,56 53.1,50 C53.2,48.4 54.8,48.4 54.9,50 C55.2,56 55.4,63 55.4,72 Z"/><path fill="#8A9A7B" d="M54,51 C45,51.5 36.5,46 34.5,35.5 C44.5,33.5 53,39.5 54,51 Z"/><path fill="#9DAE8C" d="M54,47.5 C55.5,37 63.5,29.5 76,30 C75.5,42.5 65.5,48.5 54,47.5 Z"/></svg>휴캉스</a><nav class="navlinks" aria-label="주 메뉴"><a href="./">앱 소개</a><a href="mailto:simh2nc2@gmail.com">문의</a></nav></div></header>
   <main id="main" class="wrap">
     <div class="title"><h1>개인정보 처리 안내</h1><p class="date">최초 적용일: 2026년 12월 11일 · 최종 수정일: 2026년 12월 26일</p></div>
     <div class="summary"><p><strong>휴캉스 테스트판은 인터넷 권한이 없는 앱입니다.</strong> 쉼 기록·메모·음성·알림 개수는 이 휴대폰 안에만 저장되고, 운영자를 포함해 누구에게도 보내지 않습니다.</p><p>이 안내는 Google Play 비공개 테스트로 배포하는 휴캉스 Android 앱(테스트판)과 이 안내 사이트에 적용됩니다.</p></div>
